@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green-900: #0f2f26;
+  --green-800: #143e32;
+  --green-700: #1d5442;
+  --green-600: #236d50;
+  --gold-500: #c9a04f;
+  --gold-400: #d7ae61;
+  --gold-100: #f3ead6;
+  --ivory: #f8f6ee;
+  --paper: #ffffff;
+  --ink: #1f342c;
+  --muted: #5f7268;
+  --line: #e2e5da;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-green-900: var(--green-900);
+  --color-green-800: var(--green-800);
+  --color-green-700: var(--green-700);
+  --color-green-600: var(--green-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-100: var(--gold-100);
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", "Nyala", "Abyssinica SIL", sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Noto Serif Ethiopic", "Abyssinica SIL", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  body { background: var(--ivory); color: var(--ink); font-family: var(--font-sans); }
+  a { color: var(--green-600); }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; padding: .7rem 1.1rem; font-weight: 700; background: var(--gold-400); color: var(--green-900); text-decoration: none; cursor: pointer; border: 0; }
+.btn:hover { background: var(--gold-500); }
+.btn-ghost { background: #e8eee6; color: var(--green-800); }
+.btn-ghost:hover { background: #dbe5d8; }
+.field { border: 1px solid #c8d2c9; border-radius: 10px; padding: .7rem .9rem; background: white; color: var(--ink); width: 100%; min-width: 0; }
+.field:focus, .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--gold-400) 60%, transparent); outline-offset: 1px; }
+.eyebrow { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.prose-bio p { line-height: 1.75; margin: 0 0 1rem; }
+sup.cite a { text-decoration: none; font-size: .72em; padding: 0 .1em; }

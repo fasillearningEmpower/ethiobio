@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EthioBio
 
-## Getting Started
+**Discover the People. Understand Their Stories.**
 
-First, run the development server:
+EthioBio is a source-cited knowledge platform about Ethiopian people, in Ethiopia and in the diaspora, in English and Amharic. You search for a name. EthioBio finds the matching documented people, separates people who share a name, and builds a profile in which every fact links to its source and carries a verification label. The biography is written only from those cited facts.
+
+> Status: **MVP 0.3** (working application, local database). See [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Quick start
+
+Requirements: Node.js 22.13 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # then fill in what you have (all keys optional)
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The database (SQLite) is created automatically at `./data/ethiobio.db`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What works today
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Capability | Status |
+|---|---|
+| Live people search across English Wikipedia, Amharic Wikipedia and Wikidata | ✅ Live |
+| Amharic-script search and spelling-tolerant matching (Gebre/Gabre/Ghebre, titles such as Dr, Ato, Pastor, ዶ/ር set aside) | ✅ Live |
+| Identity resolution: only humans are kept, Ethiopian connection is checked, and look-alike names are never merged | ✅ Live |
+| Cited profiles: facts, sources, credibility ratings, timeline, documented relationships | ✅ Live |
+| Verification labels: Verified / Reported / Unconfirmed / Disputed / Unavailable | ✅ Live |
+| Biography in English + Amharic: written by Claude from cited claims (with a key), or assembled by a fact-only template (without one) | ✅ Live (Claude part needs `ANTHROPIC_API_KEY`) |
+| Persistent storage (profiles, sources, claims, biographies, corrections, API response cache) | ✅ SQLite; Supabase schema ready |
+| Private research files for people who are not documented public figures | ✅ Live |
+| Correction, removal and profile-claim requests; editorial dashboard (`/admin`) | ✅ Live (token-protected) |
+| SEO: per-profile metadata, JSON-LD `Person`, sitemap, robots | ✅ Live |
+| Public JSON API (`/api/search`, `/api/people/[slug]`) | ✅ Live |
+| Web search (news, institutional pages) | ⏳ Needs `BRAVE_SEARCH_API_KEY` |
+| Facebook, Instagram, TikTok, LinkedIn, X, YouTube | 🔗 External search links only. No general people-search API exists |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the system works, and the agent modules
+- [docs/RESEARCH-STANDARDS.md](docs/RESEARCH-STANDARDS.md): verification rules, privacy rules, naming
+- [docs/TESTING.md](docs/TESTING.md): unit, live and browser tests, and the latest results
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): how to deploy, and the credentials you'll need
+- [docs/ROADMAP.md](docs/ROADMAP.md): roadmap and progress tracker
+- [CHANGELOG.md](CHANGELOG.md)
