@@ -37,7 +37,7 @@ The brief lists ten agents. In the MVP they are plain modules in one service. Th
 | Verification | `profile.ts` status rules + `credibility.ts` | ✅ |
 | Biography | `src/lib/research/biography.ts` | ✅ |
 | Translation | Claude writes the Amharic version; Amharic Wikipedia is used when present | ✅ with key |
-| Knowledge graph | `relationships` table, shown on profiles | 🟡 data ready; visual graph (React Flow) is Phase 3 |
+| Knowledge graph | `src/lib/graph.ts`, `src/components/graph.tsx`, `/connections`, `/api/graph` | ✅ Documented relationships only; links recorded on both profiles merge into one; research files excluded. Server-rendered SVG (no client library, fast on phones) |
 | Database | `src/lib/db.ts`, `src/lib/repo.ts`, `supabase/schema.sql` | ✅ One async interface, two drivers: SQLite (local) and Postgres/Supabase (`DATABASE_URL`, `postgres` driver, pooler-safe). Same suite runs on both |
 | Quality assurance | citation validation in `biography.ts`, tests | 🟡 automated checks; editor review in `/admin` |
 

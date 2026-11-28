@@ -1,6 +1,6 @@
 # EthioBio roadmap and progress tracker
 
-Last updated: 2026-11-28 · Current version: **0.3.1** (working MVP; SQLite locally, Supabase in production)
+Last updated: 2026-11-28 · Current version: **0.4.0** (working MVP; SQLite locally, Supabase in production)
 
 Key: ✅ done and tested · 🟡 partly done · ⬜ planned · ⛔ blocked on owner (credential, payment or decision)
 
@@ -21,6 +21,7 @@ Review of the original prototype, bug fixes, tests and documentation.
 | Corrections, removals, profile claims, editorial dashboard | ✅ | Token login (temporary) |
 | SEO (metadata, JSON-LD, sitemap, robots) | ✅ | |
 | Public JSON API | ✅ | |
+| Connections map (knowledge graph): per-profile graph + `/connections` + `/api/graph` | ✅ | 0.4.0. SVG rather than React Flow: no extra JavaScript, works on phones |
 | GitHub repository | ⛔ | Owner creates an empty repo and connects it |
 | Postgres adapter (switch from SQLite to Supabase via `DATABASE_URL`) | ✅ | Tested on PGlite with the production schema; owner adds the connection string |
 | Deploy (Vercel + Supabase, or a host with a disk) | ⛔ | Needs hosting account and domain |
@@ -38,7 +39,7 @@ Review of the original prototype, bug fixes, tests and documentation.
 | Facebook, Instagram, TikTok, LinkedIn, X | 🔗 links only. No general people-search APIs; partner programmes would be needed |
 
 ## Phase 3: Community and editorial
-Editor accounts (Supabase Auth) and roles · per-claim review in the dashboard · profile claiming with verification · community contributions with moderation · knowledge graph view (React Flow) · audit log.
+Editor accounts (Supabase Auth) and roles · per-claim review in the dashboard · profile claiming with verification · community contributions with moderation · audit log.
 
 ## Phase 4: Commercial
 Premium professional profiles (consent-based) · clearly labelled sponsored profiles · biography writing service · institutional subscriptions and API licensing · diaspora business directory. The rule throughout: payment never changes a verification label.

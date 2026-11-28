@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (2026-11-28): Connections map
+- Knowledge graph from documented relationships only (Wikidata spouse, parent, child, sibling, each sourced).
+- Each profile shows a relationship graph; people with an EthioBio profile are linked, others link to a search for their public record.
+- New `/connections` page with every connected group, and `/api/graph` (JSON, optional `?id=Q…`).
+- The same link recorded on two profiles is shown once, with the stronger status. Research files never appear.
+- Tests: 5 graph unit tests; 7 new browser checks (39 total).
+
 ## 0.3.1 (2026-11-28): Supabase connection
 - Postgres/Supabase driver: set `DATABASE_URL` and the app stores everything in Supabase; without it, local SQLite as before.
 - One async database interface for both drivers; portable SQL (`ON CONFLICT`, `RETURNING`).

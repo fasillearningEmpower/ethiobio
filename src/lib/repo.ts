@@ -173,3 +173,14 @@ export async function stats() {
   ]);
   return { people, sources, claims, verified, openCorrections, researchFiles };
 }
+
+/* ---------- knowledge graph ---------- */
+/** Published profiles and their documented relationships (research files are never included). */
+export async function graphData(): Promise<{ people: PersonRow[]; relationships: RelationshipRow[] }> {
+  const d = await db();
+  const [people, relationships] = await Promise.all([
+    d.all<PersonRow>("SELECT * FROM people WHERE kind = 'public_figure' ORDER BY id LIMIT 5000"),
+    d.all<RelationshipRow>("SELECT r.* FROM relationships r JOIN people p ON p.id = r.person_id WHERE p.kind = 'public_figure' ORDER BY r.id LIMIT 20000"),
+  ]);
+  return { people, relationships };
+}

@@ -22,7 +22,7 @@ pipelineSuite(async () => {
 
 import { describe, it, expect } from "vitest";
 import { getDb } from "@/lib/db";
-import { stats, categoryCounts, listPeople, addCorrection, listCorrections } from "@/lib/repo";
+import { stats, categoryCounts, listPeople, addCorrection, listCorrections, graphData } from "@/lib/repo";
 
 describe("postgres row shapes", () => {
   it("runs on Postgres and returns the same types as SQLite", async () => {
@@ -38,5 +38,8 @@ describe("postgres row shapes", () => {
     expect(Array.isArray(JSON.parse(p.aliases))).toBe(true);
     await addCorrection({ person_id: p.id, kind: "correction", message: "Birth year is wrong" });
     expect((await listCorrections())[0].slug).toBe(p.slug);
+    const g = await graphData();
+    expect(g.relationships.length).toBeGreaterThan(0);
+    expect(typeof g.relationships[0].person_id).toBe("number");
   });
 });

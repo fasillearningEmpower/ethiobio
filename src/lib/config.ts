@@ -1,6 +1,6 @@
 /** Central runtime configuration. Every secret stays server-side. */
 export const config = {
-  version: "0.3.1",
+  version: "0.4.0",
   dbPath: process.env.ETHIOBIO_DB_PATH || "./data/ethiobio.db",
   // Supabase/Postgres connection string. When set it replaces the local SQLite file.
   // POSTGRES_URL is what Vercel's Supabase integration sets (transaction pooler).

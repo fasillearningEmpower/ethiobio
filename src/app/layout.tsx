@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <nav className="flex flex-wrap gap-4 text-sm font-semibold">
             <Link href="/people">Browse</Link>
+            <Link href="/connections">Connections</Link>
             <Link href="/methodology">How we verify</Link>
             <Link href="/research">Research files</Link>
           </nav>

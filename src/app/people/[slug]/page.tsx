@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProfile, type ClaimRow } from "@/lib/repo";
+import { getProfile, graphData, type ClaimRow } from "@/lib/repo";
+import { buildGraph, neighbourhood } from "@/lib/graph";
+import { RelationshipGraph } from "@/components/graph";
 import { FIELD_LABELS } from "@/lib/research/profile";
 import { StatusBadge, CredibilityBadge, Avatar } from "@/components/ui";
 import type { BioParagraph } from "@/lib/research/biography";
@@ -26,6 +28,9 @@ export default async function PersonPage({ params }: { params: Promise<{ slug: s
   if (!p || p.person.kind === "research_file") notFound();
   const { person, sources, claims, relationships, biographies } = p;
   const num = new Map(sources.map((s, i) => [s.id, i + 1]));
+  const gd = await graphData();
+  const centre = person.wikidata_id ?? `p${person.id}`;
+  const network = neighbourhood(buildGraph(gd.people, gd.relationships), centre);
   const Cites = ({ ids }: { ids: number[] }) => (
     <>{ids.map((id) => num.get(id)).filter(Boolean).sort((a, b) => a! - b!).map((n) => <sup key={n} className="cite"><a href={`#source-${n}`}>[{n}]</a></sup>)}</>
   );
@@ -107,10 +112,11 @@ export default async function PersonPage({ params }: { params: Promise<{ slug: s
         </div>
 
         <aside className="space-y-6">
-          {relationships.length > 0 && (
-            <section className="card p-5">
+          {(relationships.length > 0 || network.edges.length > 0) && (
+            <section className="card p-5" id="connections">
               <h2 className="font-serif text-xl">Documented relationships</h2>
               <p className="mt-1 text-xs text-muted">Only relationships recorded in public sources, where the relative has their own public record.</p>
+              {network.edges.length > 0 && <div className="mt-3"><RelationshipGraph graph={network} centre={centre} title={`Documented relationships of ${person.name_en}`} /></div>}
               <ul className="mt-3 space-y-2 text-sm">
                 {relationships.map((r) => (
                   <li key={r.id} className="flex justify-between gap-2">

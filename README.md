@@ -32,7 +32,8 @@ With no `DATABASE_URL`, a local SQLite database is created automatically at `./d
 | Private research files for people who are not documented public figures | ✅ Live |
 | Correction, removal and profile-claim requests; editorial dashboard (`/admin`) | ✅ Live (token-protected) |
 | SEO: per-profile metadata, JSON-LD `Person`, sitemap, robots | ✅ Live |
-| Public JSON API (`/api/search`, `/api/people/[slug]`) | ✅ Live |
+| Connections map: documented family relationships as a graph on each profile and on `/connections` | ✅ Live |
+| Public JSON API (`/api/search`, `/api/people/[slug]`, `/api/graph`) | ✅ Live |
 | Web search (news, institutional pages) | ⏳ Needs `BRAVE_SEARCH_API_KEY` |
 | Facebook, Instagram, TikTok, LinkedIn, X, YouTube | 🔗 External search links only. No general people-search API exists |
 

@@ -48,6 +48,13 @@ for (const [w, h, tag] of [[1280, 900, "desktop"], [390, 844, "phone"]]) {
     const sitemap = await (await p.request.get(`${base}/sitemap.xml`)).text(); ok(sitemap.includes("/people/aster-aweke") && !sitemap.includes("/research/"), "sitemap lists profiles only");
     const ld = await p.request.get(`${base}/people/aster-aweke`).then((r) => r.text()); ok(ld.includes('"@type":"Person"'), "JSON-LD present");
   }
+  await p.goto(`${base}/connections`); ok((await p.textContent("h1")).includes("Connections"), `${tag}: connections page renders`); await noOverflow("connections");
+  if (tag === "desktop") {
+    const g = await (await p.request.get(`${base}/api/graph`)).json();
+    ok(Array.isArray(g.nodes) && Array.isArray(g.edges) && g.edges.every((e) => g.nodes.some((n) => n.id === e.from) && g.nodes.some((n) => n.id === e.to)), "graph API is consistent");
+    ok(!JSON.stringify(g).includes("research-"), "graph never includes research files");
+    if (g.edges.length) ok(await p.locator('svg[role="img"]').count() > 0, "connections map drawn");
+  }
   ok(errs.length === 0, `${tag}: no JS errors ${errs.join(" | ")}`);
   await p.close();
 }

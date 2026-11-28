@@ -6,9 +6,9 @@
 | Live end-to-end | `npm run test:live -- http://localhost:3000 > report.json` | Real Wikipedia + Wikidata calls for 14 notable Ethiopians across categories: search, identity, profile build and checks |
 | Browser | `npm run test:e2e -- http://localhost:3000 ./shots <admin-token>` | Playwright, desktop + phone: home, search, profile, citations, Amharic, corrections, research files, admin, robots, sitemap, JSON-LD, no horizontal scroll, no JS errors |
 
-## Latest results (2026-11-28, v0.3.0)
-- **Unit:** 21/21 passed (pipeline on SQLite and on Postgres, plus Postgres row-shape checks).
-- **Browser:** 32/32 checks passed (desktop 1280px and phone 390px).
+## Latest results (2026-11-28, v0.4.0)
+- **Unit:** 26/26 passed (pipeline on SQLite and on Postgres, Postgres row shapes, knowledge graph).
+- **Browser:** 39/39 checks passed (now including the Connections page and graph API) (desktop 1280px and phone 390px).
 - **Lint and type check:** clean. Production build succeeds.
 - **Live, 14 cases:** all 14 resolved to the correct person, with category, cited claims and a biography. Every paragraph and every non-unavailable claim had at least one valid source.
 
