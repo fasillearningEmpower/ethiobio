@@ -3,7 +3,8 @@ export const config = {
   version: "0.3.1",
   dbPath: process.env.ETHIOBIO_DB_PATH || "./data/ethiobio.db",
   // Supabase/Postgres connection string. When set it replaces the local SQLite file.
-  databaseUrl: process.env.DATABASE_URL || "",
+  // POSTGRES_URL is what Vercel's Supabase integration sets (transaction pooler).
+  databaseUrl: process.env.DATABASE_URL || process.env.POSTGRES_URL || "",
   // Wikimedia asks API clients to identify themselves with a contact (URL or email).
   userAgent: `EthioBio/0.3 (${process.env.ETHIOBIO_CONTACT || "development build"})`,
   anthropicKey: process.env.ANTHROPIC_API_KEY || "",

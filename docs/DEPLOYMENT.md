@@ -18,11 +18,15 @@ npm start
 - `ETHIOBIO_CONTACT` is required by Wikimedia's API policy. Without it, requests get rate-limited.
 
 ## Option B: Vercel + Supabase (recommended)
-The app switches to Postgres when `DATABASE_URL` is set, so nothing is stored on Vercel's temporary disk.
+The app switches to Postgres when `DATABASE_URL` (or `POSTGRES_URL`) is set, so nothing is stored on Vercel's temporary disk.
 1. Supabase project: run `supabase/schema.sql` in the SQL editor (done for project `bjlgrfcpylxuvpfzuydv`).
-2. In Supabase, click **Connect** and copy the **Transaction pooler** URI (port 6543). Replace `[YOUR-PASSWORD]` with the database password.
-3. In Vercel, import the GitHub repo and add the variables from `.env.example`, with that URI as `DATABASE_URL`. Never commit it or paste it in chat.
-4. Set the production domain in `NEXT_PUBLIC_SITE_URL`.
+2. In Vercel, **Add New → Project**, import `ethiobio` from GitHub. Framework: Next.js. **Root Directory: leave it as `./`** (the app is at the top of the repository; there is no `web` folder in it).
+3. Connect the database, either way:
+   - **Supabase integration (easiest):** in the Vercel project, Storage / Integrations → Supabase → connect the existing project. It sets `POSTGRES_URL` (transaction pooler), which EthioBio reads automatically. Extra options in that URL such as `sslmode` and `supa` are handled.
+   - **By hand:** in Supabase, click **Connect**, copy the **Transaction pooler** URI (port 6543), replace `[YOUR-PASSWORD]`, and add it in Vercel as `DATABASE_URL`.
+   Never commit it or paste it in chat.
+4. Add the other variables from `.env.example`: `ETHIOBIO_CONTACT`, `ETHIOBIO_ADMIN_TOKEN` (long random string), `NEXT_PUBLIC_SITE_URL` (your Vercel or custom domain), and optionally `ANTHROPIC_API_KEY` and `BRAVE_SEARCH_API_KEY`.
+5. Deploy. Redeploy after changing any variable.
 
 The server connects as the database owner, so row-level security does not block it; RLS stops anyone using the public anon key from reading research files or corrections.
 

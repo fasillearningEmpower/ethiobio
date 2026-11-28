@@ -182,6 +182,9 @@ function pgFrom(query: Query, begin: <T>(fn: (q: Query) => Promise<T>) => Promis
 async function postgresDb(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
   const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+  // Drop query options (e.g. Vercel's "?sslmode=require&supa=base-pooler.x"): postgres.js would
+  // forward unknown ones to the server as settings, which fails. SSL is set explicitly below.
+  url = url.split("?")[0];
   const sql = postgres(url, { prepare: false, max: 5, idle_timeout: 20, connect_timeout: 15, ssl: local ? false : "require" });
   const query: Query = async (text, params) => [...(await sql.unsafe(text, params as never[]))] as Record<string, unknown>[];
   return pgFrom(query, (fn) =>

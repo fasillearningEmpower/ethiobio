@@ -3,6 +3,7 @@
 ## 0.3.1 (2026-11-28): Supabase connection
 - Postgres/Supabase driver: set `DATABASE_URL` and the app stores everything in Supabase; without it, local SQLite as before.
 - One async database interface for both drivers; portable SQL (`ON CONFLICT`, `RETURNING`).
+- Reads `POSTGRES_URL` (set by Vercel's Supabase integration) when `DATABASE_URL` is absent; extra URL options are stripped.
 - The pipeline test suite now also runs on a real Postgres engine (PGlite) with `supabase/schema.sql`.
 
 ## 0.3.0 (2026-11-28): Functional MVP
