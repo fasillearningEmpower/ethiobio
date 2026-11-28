@@ -134,11 +134,11 @@ export async function claudeBiography(p: Profile): Promise<{ en: BioParagraph[];
 }
 
 export async function writeBiographies(slug: string) {
-  const p = getProfile(slug);
+  const p = await getProfile(slug);
   if (!p) return;
   const ai = await claudeBiography(p);
   const bio = ai ?? templateBiography(p);
   const method = ai ? "claude" : "template";
-  saveBiography(p.person.id, "en", JSON.stringify(bio.en), method, ai ? config.anthropicModel : null);
-  saveBiography(p.person.id, "am", JSON.stringify(bio.am), bio.am.length ? method : "none", ai ? config.anthropicModel : null);
+  await saveBiography(p.person.id, "en", JSON.stringify(bio.en), method, ai ? config.anthropicModel : null);
+  await saveBiography(p.person.id, "am", JSON.stringify(bio.am), bio.am.length ? method : "none", ai ? config.anthropicModel : null);
 }

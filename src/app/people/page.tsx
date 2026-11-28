@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Browse people" };
 
 export default async function People({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;
-  const people = listPeople({ limit: 200, category });
-  const cats = categoryCounts();
+  const people = await listPeople({ limit: 200, category });
+  const cats = await categoryCounts();
   return (
     <div className="mt-2">
       <h1 className="font-serif text-3xl">Browse people{category ? ` · ${category}` : ""}</h1>

@@ -2,12 +2,12 @@
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit | `npm test` | Name folding and titles (English and Amharic), dates, credibility, discovery filtering, verification rules, disputes, privacy exclusions, biography citations, research files, categories. Uses Wikimedia-shaped fixtures, so it never touches the network. |
+| Unit | `npm test` | Runs the research pipeline twice: on SQLite and on a real Postgres engine (PGlite) loaded with `supabase/schema.sql`. Also: name folding and titles (English and Amharic), dates, credibility, discovery filtering, verification rules, disputes, privacy exclusions, biography citations, research files, categories. Uses Wikimedia-shaped fixtures, so it never touches the network. |
 | Live end-to-end | `npm run test:live -- http://localhost:3000 > report.json` | Real Wikipedia + Wikidata calls for 14 notable Ethiopians across categories: search, identity, profile build and checks |
 | Browser | `npm run test:e2e -- http://localhost:3000 ./shots <admin-token>` | Playwright, desktop + phone: home, search, profile, citations, Amharic, corrections, research files, admin, robots, sitemap, JSON-LD, no horizontal scroll, no JS errors |
 
 ## Latest results (2026-11-28, v0.3.0)
-- **Unit:** 14/14 passed.
+- **Unit:** 21/21 passed (pipeline on SQLite and on Postgres, plus Postgres row-shape checks).
 - **Browser:** 32/32 checks passed (desktop 1280px and phone 390px).
 - **Lint and type check:** clean. Production build succeeds.
 - **Live, 14 cases:** all 14 resolved to the correct person, with category, cited claims and a biography. Every paragraph and every non-unavailable claim had at least one valid source.

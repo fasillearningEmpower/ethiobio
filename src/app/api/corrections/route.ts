@@ -8,8 +8,8 @@ export async function POST(req: Request) {
   const b = await readBody(req);
   const message = (b.message ?? "").trim().slice(0, 2000);
   if (!message || !KINDS.has(b.kind)) return NextResponse.json({ error: "kind and message are required" }, { status: 400 });
-  const person = b.slug ? getPersonBySlug(b.slug) : undefined;
-  addCorrection({
+  const person = b.slug ? await getPersonBySlug(b.slug) : undefined;
+  await addCorrection({
     person_id: person?.id ?? null, kind: b.kind, message,
     evidence_url: isHttpUrl(b.evidence_url) ? b.evidence_url : null,
     contact: (b.contact ?? "").trim().slice(0, 200) || null,

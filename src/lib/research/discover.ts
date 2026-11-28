@@ -72,7 +72,7 @@ export async function discover(query: string): Promise<DiscoveryResult> {
   let entities: Record<string, WdEntity> = {};
   if (idSet.size) entities = await safe("Wikidata", getEntities([...idSet], "labels|descriptions|aliases|claims|sitelinks"), errors, {});
 
-  const local = findLocalPeople(name);
+  const local = await findLocalPeople(name);
   const localByQid = new Map(local.filter((p) => p.wikidata_id).map((p) => [p.wikidata_id!, p.slug]));
   const extractByQid = new Map<string, string>();
   for (const h of [...enWiki, ...amWiki]) if (h.wikidataId && h.extract && !extractByQid.has(h.wikidataId)) extractByQid.set(h.wikidataId, h.extract);

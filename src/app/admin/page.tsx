@@ -17,10 +17,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <button className="btn w-full">Open</button>
       </form>
     );
-  const s = stats();
-  const corrections = listCorrections();
-  const people = listPeople({ limit: 100 });
-  const files = listPeople({ kind: "research_file", limit: 100 });
+  const s = await stats();
+  const corrections = await listCorrections();
+  const people = await listPeople({ limit: 100 });
+  const files = await listPeople({ kind: "research_file", limit: 100 });
   const Act = ({ action, id, status, label }: { action: string; id: number; status?: string; label: string }) => (
     <form action="/api/admin" method="post" className="inline">
       <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value={action} /><input type="hidden" name="id" value={id} />{status && <input type="hidden" name="status" value={status} />}

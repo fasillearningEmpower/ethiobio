@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Research file", robots: { index: false, follow: false } };
 
 export default async function ResearchFile({ params }: { params: Promise<{ slug: string }> }) {
-  const p = getProfile((await params).slug);
+  const p = await getProfile((await params).slug);
   if (!p || p.person.kind !== "research_file") notFound();
   const num = new Map(p.sources.map((s, i) => [s.id, i + 1]));
   return (

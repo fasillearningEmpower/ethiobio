@@ -4,7 +4,7 @@ import { getDb } from "./db";
 const DAY = 24 * 60 * 60 * 1000;
 
 /**
- * GET JSON with a proper User-Agent, a SQLite response cache (polite to
+ * GET JSON with a proper User-Agent, a database response cache (polite to
  * Wikimedia and fast for repeat searches) and backoff on HTTP 429/503.
  */
 export async function getJson<T = unknown>(
@@ -12,10 +12,8 @@ export async function getJson<T = unknown>(
   opts: { ttlMs?: number; headers?: Record<string, string>; retries?: number } = {},
 ): Promise<T> {
   const ttl = opts.ttlMs ?? DAY;
-  const db = getDb();
-  const cached = db.prepare("SELECT body, fetched_at FROM http_cache WHERE key = ?").get(url) as
-    | { body: string; fetched_at: number }
-    | undefined;
+  const db = await getDb();
+  const cached = await db.get<{ body: string; fetched_at: number }>("SELECT body, fetched_at FROM http_cache WHERE key = ?", [url]);
   if (cached && Date.now() - cached.fetched_at < ttl) return JSON.parse(cached.body) as T;
 
   const retries = opts.retries ?? 5;
@@ -34,7 +32,10 @@ export async function getJson<T = unknown>(
       }
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${new URL(url).host}`);
       const body = await res.text();
-      db.prepare("INSERT OR REPLACE INTO http_cache (key, body, fetched_at) VALUES (?, ?, ?)").run(url, body, Date.now());
+      await db.run(
+        "INSERT INTO http_cache (key, body, fetched_at) VALUES (?, ?, ?) ON CONFLICT (key) DO UPDATE SET body = excluded.body, fetched_at = excluded.fetched_at",
+        [url, body, Date.now()],
+      );
       return JSON.parse(body) as T;
     } catch (e) {
       lastErr = e;

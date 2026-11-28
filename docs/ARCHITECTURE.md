@@ -8,7 +8,7 @@ The 0.1/0.2 prototype (one HTML file and a Python proxy) was **replaced**, not e
 Browser ──> /search?q=…        (server component)
               └─ discover()     Discovery + Identity Resolution
                    ├─ Wikipedia EN search ┐
-                   ├─ Wikipedia AM search ├─ in parallel, cached in SQLite, retries on HTTP 429
+                   ├─ Wikipedia AM search ├─ in parallel, cached in the database, retries on HTTP 429
                    ├─ Wikidata search     │
                    └─ Brave web search    ┘ (only if a key is set)
                    └─ Wikidata entities → keep humans, check Ethiopian link, score names
@@ -38,7 +38,7 @@ The brief lists ten agents. In the MVP they are plain modules in one service. Th
 | Biography | `src/lib/research/biography.ts` | ✅ |
 | Translation | Claude writes the Amharic version; Amharic Wikipedia is used when present | ✅ with key |
 | Knowledge graph | `relationships` table, shown on profiles | 🟡 data ready; visual graph (React Flow) is Phase 3 |
-| Database | `src/lib/db.ts`, `src/lib/repo.ts`, `supabase/schema.sql` | ✅ SQLite; Postgres adapter is next |
+| Database | `src/lib/db.ts`, `src/lib/repo.ts`, `supabase/schema.sql` | ✅ One async interface, two drivers: SQLite (local) and Postgres/Supabase (`DATABASE_URL`, `postgres` driver, pooler-safe). Same suite runs on both |
 | Quality assurance | citation validation in `biography.ts`, tests | 🟡 automated checks; editor review in `/admin` |
 
 ## Data model

@@ -4,11 +4,11 @@ import { config } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${config.siteUrl}/`, changeFrequency: "daily" },
     { url: `${config.siteUrl}/people` },
     { url: `${config.siteUrl}/methodology` },
-    ...listPeople({ limit: 5000 }).map((p) => ({ url: `${config.siteUrl}/people/${p.slug}`, lastModified: p.updated_at })),
+    ...(await listPeople({ limit: 5000 })).map((p) => ({ url: `${config.siteUrl}/people/${p.slug}`, lastModified: p.updated_at })),
   ];
 }

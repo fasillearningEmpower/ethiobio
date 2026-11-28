@@ -152,7 +152,7 @@ export async function buildProfileFromWikidata(qid: string): Promise<BuildResult
 
   const image = live(e, "P18")[0]?.mainsnak.datavalue?.value;
   const aliases = [...(e.aliases?.en ?? []), ...(e.aliases?.am ?? [])].map((a) => a.value).slice(0, 20);
-  const person = saveProfile(
+  const person = await saveProfile(
     {
       name_en: nameEn, name_am: nameAm, aliases,
       description_en: e.descriptions?.en?.value ?? null, description_am: e.descriptions?.am?.value ?? null,

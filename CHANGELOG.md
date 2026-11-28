@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (2026-11-28): Supabase connection
+- Postgres/Supabase driver: set `DATABASE_URL` and the app stores everything in Supabase; without it, local SQLite as before.
+- One async database interface for both drivers; portable SQL (`ON CONFLICT`, `RETURNING`).
+- The pipeline test suite now also runs on a real Postgres engine (PGlite) with `supabase/schema.sql`.
+
 ## 0.3.0 (2026-11-28): Functional MVP
 - New production application (Next.js 15, TypeScript, Tailwind 4) replacing the 0.2 prototype.
 - Live search across English Wikipedia, Amharic Wikipedia and Wikidata, with a response cache and rate-limit backoff.

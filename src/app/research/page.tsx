@@ -5,8 +5,8 @@ import { listPeople } from "@/lib/repo";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Research files", robots: { index: false } };
 
-export default function ResearchFiles() {
-  const files = listPeople({ kind: "research_file", limit: 100 });
+export default async function ResearchFiles() {
+  const files = await listPeople({ kind: "research_file", limit: 100 });
   return (
     <div className="mt-2">
       <h1 className="font-serif text-3xl">Research files</h1>

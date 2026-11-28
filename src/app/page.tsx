@@ -7,10 +7,10 @@ export const dynamic = "force-dynamic";
 
 const STARTERS = ["Haile Gebrselassie", "Aster Aweke", "Aklilu Lemma", "Tsegaye Gabre-Medhin", "Tilahun Gessesse", "Sahle-Work Zewde", "Gebisa Ejeta", "Mulatu Astatke"];
 
-export default function Home() {
-  const people = listPeople({ limit: 8 });
-  const cats = categoryCounts();
-  const s = stats();
+export default async function Home() {
+  const people = await listPeople({ limit: 8 });
+  const cats = await categoryCounts();
+  const s = await stats();
   return (
     <>
       <section className="rounded-3xl bg-green-800 px-5 py-10 text-white sm:px-12 sm:py-16">

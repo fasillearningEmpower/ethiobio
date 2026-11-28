@@ -1,6 +1,6 @@
 # EthioBio roadmap and progress tracker
 
-Last updated: 2026-11-28 · Current version: **0.3.0** (working MVP, local database)
+Last updated: 2026-11-28 · Current version: **0.3.1** (working MVP; SQLite locally, Supabase in production)
 
 Key: ✅ done and tested · 🟡 partly done · ⬜ planned · ⛔ blocked on owner (credential, payment or decision)
 
@@ -16,13 +16,13 @@ Review of the original prototype, bug fixes, tests and documentation.
 | Identity resolution (humans only, Ethiopian link, ambiguity warning) | ✅ | |
 | Cited profiles with 5 verification labels and source credibility | ✅ | |
 | Biography EN + AM (template now; Claude when a key is added) | ✅ / ⛔ | Needs `ANTHROPIC_API_KEY` |
-| Persistent database (SQLite) + Supabase/Postgres schema | ✅ | |
+| Persistent database: SQLite locally, Supabase/Postgres in production | ✅ | Schema loaded in Supabase |
 | Research files for people who are not public figures | ✅ | Private, noindex |
 | Corrections, removals, profile claims, editorial dashboard | ✅ | Token login (temporary) |
 | SEO (metadata, JSON-LD, sitemap, robots) | ✅ | |
 | Public JSON API | ✅ | |
 | GitHub repository | ⛔ | Owner creates an empty repo and connects it |
-| Postgres adapter (switch from SQLite to Supabase via `DATABASE_URL`) | ⬜ | Needs Supabase project ⛔ |
+| Postgres adapter (switch from SQLite to Supabase via `DATABASE_URL`) | ✅ | Tested on PGlite with the production schema; owner adds the connection string |
 | Deploy (Vercel + Supabase, or a host with a disk) | ⛔ | Needs hosting account and domain |
 | Wikimedia contact (`ETHIOBIO_CONTACT`) | ⛔ | Owner decides the public contact URL or email |
 

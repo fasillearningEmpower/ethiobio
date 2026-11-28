@@ -7,6 +7,6 @@ export async function POST(req: Request) {
   const b = await readBody(req);
   const raw = (b.name ?? "").trim().slice(0, 120);
   if (!raw) return NextResponse.json({ error: "name is required" }, { status: 400 });
-  const p = createResearchFile(stripTitles(raw).name || raw, b.name_am?.slice(0, 120));
+  const p = await createResearchFile(stripTitles(raw).name || raw, b.name_am?.slice(0, 120));
   return respond(req, `/research/${p.slug}`, { slug: p.slug }, 201);
 }

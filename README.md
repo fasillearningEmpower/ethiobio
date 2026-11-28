@@ -16,7 +16,7 @@ cp .env.example .env.local      # then fill in what you have (all keys optional)
 npm run dev                     # http://localhost:3000
 ```
 
-The database (SQLite) is created automatically at `./data/ethiobio.db`.
+With no `DATABASE_URL`, a local SQLite database is created automatically at `./data/ethiobio.db`. Set `DATABASE_URL` to your Supabase connection string (Transaction pooler, port 6543) and the same app uses Postgres instead; run `supabase/schema.sql` in Supabase first.
 
 ## What works today
 
@@ -28,7 +28,7 @@ The database (SQLite) is created automatically at `./data/ethiobio.db`.
 | Cited profiles: facts, sources, credibility ratings, timeline, documented relationships | ✅ Live |
 | Verification labels: Verified / Reported / Unconfirmed / Disputed / Unavailable | ✅ Live |
 | Biography in English + Amharic: written by Claude from cited claims (with a key), or assembled by a fact-only template (without one) | ✅ Live (Claude part needs `ANTHROPIC_API_KEY`) |
-| Persistent storage (profiles, sources, claims, biographies, corrections, API response cache) | ✅ SQLite; Supabase schema ready |
+| Persistent storage (profiles, sources, claims, biographies, corrections, API response cache) | ✅ SQLite locally, Supabase/Postgres via `DATABASE_URL` (both tested) |
 | Private research files for people who are not documented public figures | ✅ Live |
 | Correction, removal and profile-claim requests; editorial dashboard (`/admin`) | ✅ Live (token-protected) |
 | SEO: per-profile metadata, JSON-LD `Person`, sitemap, robots | ✅ Live |

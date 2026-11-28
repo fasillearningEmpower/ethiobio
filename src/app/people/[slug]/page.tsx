@@ -11,7 +11,7 @@ import { humanDate } from "@/lib/names";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = getProfile((await params).slug);
+  const p = await getProfile((await params).slug);
   if (!p) return {};
   return {
     title: `${p.person.name_en}${p.person.name_am ? ` (${p.person.name_am})` : ""}`,
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function PersonPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = getProfile((await params).slug);
+  const p = await getProfile((await params).slug);
   if (!p || p.person.kind === "research_file") notFound();
   const { person, sources, claims, relationships, biographies } = p;
   const num = new Map(sources.map((s, i) => [s.id, i + 1]));
